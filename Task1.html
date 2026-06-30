@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechNova Landing Page</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+
+    /* Navigation Bar */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: transparent;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background 0.3s ease, box-shadow 0.3s ease;
+      z-index: 1000;
+    }
+
+    nav.scrolled {
+      background: #222;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.4);
+    }
+
+    nav .logo {
+      font-size: 1.6rem;
+      font-weight: bold;
+      color: #00c4ff;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #fff;
+      font-weight: 500;
+      transition: color 0.3s, border-bottom 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: #00c4ff;
+      border-bottom: 2px solid #00c4ff;
+    }
+
+    /* Hero Section */
+    .hero {
+      height: 100vh;
+      background: url('https://picsum.photos/1600/900?grayscale') no-repeat center center/cover;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #fff;
+      text-align: center;
+      padding: 0 20px;
+    }
+
+    .hero h1 {
+      font-size: 3.2rem;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      max-width: 650px;
+    }
+
+    /* Content Sections */
+    section {
+      padding: 80px 20px;
+      text-align: center;
+    }
+
+    section:nth-child(even) {
+      background: #f9f9f9;
+    }
+
+    section h2 {
+      margin-bottom: 20px;
+      font-size: 2rem;
+      color: #333;
+    }
+
+    section p {
+      max-width: 700px;
+      margin: auto;
+      color: #555;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      nav ul {
+        flex-direction: column;
+        background: #222;
+        position: absolute;
+        top: 60px;
+        right: 0;
+        width: 220px;
+        display: none;
+      }
+
+      nav ul.show {
+        display: flex;
+      }
+
+      nav .menu-toggle {
+        display: block;
+        cursor: pointer;
+        color: #fff;
+        font-size: 1.8rem;
+      }
+    }
+
+    @media (min-width: 769px) {
+      nav .menu-toggle {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav id="navbar">
+    <div class="logo">TechNova</div>
+    <div class="menu-toggle" id="menu-toggle">&#9776;</div>
+    <ul id="menu">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#vision">Vision</a></li>
+      <li><a href="#solutions">Solutions</a></li>
+      <li><a href="#connect">Connect</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero Section -->
+  <div class="hero" id="home">
+    <div>
+      <h1>Innovating Tomorrow, Today</h1>
+      <p>TechNova builds responsive, interactive web experiences designed to inspire and engage across all devices.</p>
+    </div>
+  </div>
+
+  <!-- Content Sections -->
+  <section id="vision">
+    <h2>Our Vision</h2>
+    <p>We aim to transform ideas into digital realities. By combining creativity with technology, we deliver solutions that empower businesses and individuals to thrive in the modern world.</p>
+  </section>
+
+  <section id="solutions">
+    <h2>Our Solutions</h2>
+    <p>From web design to scalable applications, TechNova provides tailored services that meet your unique needs. We focus on innovation, usability, and long-term growth.</p>
+  </section>
+
+  <section id="connect">
+    <h2>Get Connected</h2>
+    <p>Reach out to us and start your journey toward a stronger digital presence. Together, we can build something extraordinary.</p>
+  </section>
+
+  <script>
+    // Change nav style on scroll
+    window.addEventListener("scroll", function() {
+      const navbar = document.getElementById("navbar");
+      if (window.scrollY > 50) {
+        navbar.classList.add("scrolled");
+      } else {
+        navbar.classList.remove("scrolled");
+      }
+    });
+
+    // Toggle menu for mobile
+    const toggle = document.getElementById("menu-toggle");
+    const menu = document.getElementById("menu");
+
+    toggle.addEventListener("click", function() {
+      menu.classList.toggle("show");
+    });
+  </script>
+</body>
+</html>
